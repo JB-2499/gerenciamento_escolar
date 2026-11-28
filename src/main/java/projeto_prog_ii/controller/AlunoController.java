@@ -6,8 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import projeto_prog_ii.dto.AlunoRequestDTO;
 import projeto_prog_ii.dto.AlunoResponseDTO;
-import projeto_prog_ii.mapper.AlunoMapper;
-import projeto_prog_ii.model.Aluno;
 import projeto_prog_ii.service.AlunoService;
 
 import java.net.URI;
@@ -19,29 +17,27 @@ import java.util.List;
 public class AlunoController {
 
     private final AlunoService alunoService;
-    private final AlunoMapper alunoMapper;
 
     @PostMapping
     public ResponseEntity<AlunoResponseDTO> createAluno(@Valid @RequestBody AlunoRequestDTO request) {
-        Aluno novo = alunoService.createAluno(alunoMapper.toEntity(request));
-        return ResponseEntity.created(URI.create("/alunos/" + novo.getId())).body(alunoMapper.toResponse(novo));
+        AlunoResponseDTO novo = alunoService.createAluno(request);
+        return ResponseEntity.created(URI.create("/alunos/" + novo.id())).body(novo);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<AlunoResponseDTO> getAluno(@PathVariable Long id) {
-        return ResponseEntity.ok(alunoMapper.toResponse(alunoService.getAluno(id)));
+        return ResponseEntity.ok(alunoService.getAluno(id));
     }
 
     @GetMapping
     public ResponseEntity<List<AlunoResponseDTO>> getAlunos() {
-        return ResponseEntity.ok(alunoService.getAlunos().stream().map(alunoMapper::toResponse).toList());
+        return ResponseEntity.ok(alunoService.getAlunos());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<AlunoResponseDTO> updateAluno(@PathVariable Long id,
                                                         @Valid @RequestBody AlunoRequestDTO request) {
-        Aluno atualizado = alunoService.updateAluno(id, alunoMapper.toEntity(request));
-        return ResponseEntity.ok(alunoMapper.toResponse(atualizado));
+        return ResponseEntity.ok(alunoService.updateAluno(id, request));
     }
 
     @DeleteMapping("/{id}")

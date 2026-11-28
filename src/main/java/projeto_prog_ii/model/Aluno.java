@@ -1,35 +1,32 @@
 package projeto_prog_ii.model;
 
-import com.fasterxml.jackson.annotation.JsonIdentityInfo;
-import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
 @Table(name = "alunos")
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Aluno {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
     private Long id;
 
-    @NotBlank(message = "O nome não pode estar vazio.")
+    @Column(nullable = false)
     private String nome;
 
-    @Min(value = 8, message = "A idade mínima é 8 anos.")
-    @Max(value = 20, message = "A idade máxima é 20 anos.")
     private int idade;
 
     private boolean estado;
 
-    @DecimalMin(value = "0.0", message = "A média mínima é 0.")
-    @DecimalMax(value = "10.0", message = "A média máxima é 10.")
     private double media;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "turma_id")
     private Turma turma;
 }
