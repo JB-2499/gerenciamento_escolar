@@ -1,6 +1,5 @@
 package projeto_prog_ii.dto;
 
-
 import java.util.List;
 
 public record TurmaResponseDTO(
