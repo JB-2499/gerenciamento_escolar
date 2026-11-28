@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import projeto_prog_ii.dto.MensagemResponseDTO;
 import projeto_prog_ii.dto.TurmaResponseDTO;
-import projeto_prog_ii.mapper.TurmaMapper;
 import projeto_prog_ii.service.SecretariaService;
 
 @RestController
@@ -16,39 +16,38 @@ import projeto_prog_ii.service.SecretariaService;
 public class SecretariaController {
 
     private final SecretariaService secretariaService;
-    private final TurmaMapper turmaMapper;
 
     @PostMapping("/matricular/{turmaId}/{alunoId}")
     public ResponseEntity<TurmaResponseDTO> matricular(
-            @PathVariable long turmaId,
-            @PathVariable long alunoId) {
-        return ResponseEntity.ok(turmaMapper.toResponse(secretariaService.matricularAluno(turmaId, alunoId)));
+            @PathVariable Long turmaId,
+            @PathVariable Long alunoId) {
+        return ResponseEntity.ok(secretariaService.matricularAluno(turmaId, alunoId));
     }
 
     @PostMapping("/transferir/{alunoId}/{origem}/{destino}")
-    public ResponseEntity<String> transferir(
-            @PathVariable long alunoId,
-            @PathVariable long origem,
-            @PathVariable long destino) {
+    public ResponseEntity<MensagemResponseDTO> transferir(
+            @PathVariable Long alunoId,
+            @PathVariable Long origem,
+            @PathVariable Long destino) {
         return ResponseEntity.ok(secretariaService.transferirAluno(alunoId, origem, destino));
     }
 
-    @PostMapping("/atribuir_Prof/{turmaId}/{professorId}")
+    @PostMapping("/atribuir-professor/{turmaId}/{professorId}")
     public ResponseEntity<TurmaResponseDTO> atribuirProfessor(
-            @PathVariable long turmaId,
-            @PathVariable long professorId) {
-        return ResponseEntity.ok(turmaMapper.toResponse(secretariaService.atribuirProf(turmaId, professorId)));
+            @PathVariable Long turmaId,
+            @PathVariable Long professorId) {
+        return ResponseEntity.ok(secretariaService.atribuirProfessor(turmaId, professorId));
     }
 
-    @PostMapping("/trocar_Prof/{turmaId}/{professorId}")
+    @PostMapping("/trocar-professor/{turmaId}/{professorId}")
     public ResponseEntity<TurmaResponseDTO> trocarProfessor(
-            @PathVariable long turmaId,
-            @PathVariable long professorId) {
-        return ResponseEntity.ok(turmaMapper.toResponse(secretariaService.trocarProfessor(turmaId, professorId)));
+            @PathVariable Long turmaId,
+            @PathVariable Long professorId) {
+        return ResponseEntity.ok(secretariaService.trocarProfessor(turmaId, professorId));
     }
 
-    @PostMapping("/remover_Prof/{turmaId}")
-    public ResponseEntity<TurmaResponseDTO> removerProfessor(@PathVariable long turmaId) {
-        return ResponseEntity.ok(turmaMapper.toResponse(secretariaService.removerProf(turmaId)));
+    @PostMapping("/remover-professor/{turmaId}")
+    public ResponseEntity<TurmaResponseDTO> removerProfessor(@PathVariable Long turmaId) {
+        return ResponseEntity.ok(secretariaService.removerProfessor(turmaId));
     }
 }
