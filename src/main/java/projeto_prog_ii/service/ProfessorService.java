@@ -1,49 +1,22 @@
 package projeto_prog_ii.service;
 
-import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import projeto_prog_ii.exception.ResourceNotFoundException;
+import projeto_prog_ii.dto.ProfessorRequestDTO;
+import projeto_prog_ii.dto.ProfessorResponseDTO;
 import projeto_prog_ii.model.Professor;
-import projeto_prog_ii.repository.ProfessorRepository;
 
 import java.util.List;
 
-@RequiredArgsConstructor
-@Service
-public class ProfessorService {
+public interface ProfessorService {
 
-    private final ProfessorRepository professorRepository;
+    ProfessorResponseDTO createProfessor(ProfessorRequestDTO request);
 
-    private Professor buscarPorId(Long id) {
-        return professorRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Professor não encontrado (id " + id + ")."));
-    }
+    List<ProfessorResponseDTO> getProfessores();
 
-    public Professor createProfessores(Professor professor) {
-        return professorRepository.save(professor);
-    }
+    ProfessorResponseDTO getProfessorResponse(Long id);
 
-    public Professor getProfessor(Long id) {
-        return buscarPorId(id);
-    }
+    ProfessorResponseDTO updateProfessor(Long id, ProfessorRequestDTO request);
 
-    public List<Professor> getProfessores() {
-        return professorRepository.findAll();
-    }
+    void deleteProfessor(Long id);
 
-    public Professor updateProfessores(Long id, Professor professorAtualizado) {
-        Professor existente = buscarPorId(id);
-        existente.setNome(professorAtualizado.getNome());
-        existente.setMateria(professorAtualizado.getMateria());
-        existente.setIdade(professorAtualizado.getIdade());
-        return professorRepository.save(existente);
-    }
-
-    @Transactional
-    public void delete(Long id) {
-        Professor professor = buscarPorId(id);
-        professor.getTurmas().forEach(turma -> turma.setProfessor(null));
-        professorRepository.delete(professor);
-    }
+    Professor getProfessor(Long id);
 }
