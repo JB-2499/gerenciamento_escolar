@@ -11,7 +11,6 @@ import projeto_prog_ii.repository.AlunoRepository;
 import projeto_prog_ii.repository.ProfessorRepository;
 import projeto_prog_ii.repository.TurmaRepository;
 
-
 @Component
 @RequiredArgsConstructor
 public class DadosIniciais implements CommandLineRunner {
@@ -27,20 +26,20 @@ public class DadosIniciais implements CommandLineRunner {
             return;
         }
 
-        Professor ana = professorRepository.save(professor("Ana julia", "Matemática", 38));
-        Professor carlos = professorRepository.save(professor("Carlos aluno", "Português", 45));
-        Professor marina = professorRepository.save(professor("Marina ", "História", 32));
+        Professor ana = professorRepository.save(professor("Ana Souza", "Matemática", 38));
+        Professor carlos = professorRepository.save(professor("Carlos Lima", "Português", 45));
+        Professor marina = professorRepository.save(professor("Marina Alves", "História", 32));
 
         Turma turmaA = turmaRepository.save(turma("6º Ano A", ana));
         Turma turmaB = turmaRepository.save(turma("7º Ano B", carlos));
-        turmaRepository.save(turma("8º Ano C", null)); // sem professor: serve para demonstrar atribuirProfessor
+        turmaRepository.save(turma("8º Ano C", null));
         turmaRepository.save(turma("9º Ano D", marina));
 
-        alunoRepository.save(aluno("João", 11, 8.5, turmaA));
-        alunoRepository.save(aluno("Marina", 11, 9.2, turmaA));
-        alunoRepository.save(aluno("Luquinha", 12, 7.1, turmaB));
-        alunoRepository.save(aluno("Beatriz ", 12, 6.8, turmaB));
-        alunoRepository.save(aluno("Carlos professor ", 13, 5.9, null)); // sem turma: serve para demonstrar a matrícula
+        alunoRepository.save(aluno("João Pedro", 11, 8.5, turmaA));
+        alunoRepository.save(aluno("Maria Clara", 11, 9.2, turmaA));
+        alunoRepository.save(aluno("Lucas Gabriel", 12, 7.1, turmaB));
+        alunoRepository.save(aluno("Beatriz Santos", 12, 6.8, turmaB));
+        alunoRepository.save(aluno("Rafael Costa", 13, 5.9, null));
     }
 
     private Professor professor(String nome, String materia, int idade) {
