@@ -1,4 +1,4 @@
-package projeto_prog_ii.service;
+package projeto_prog_ii.facade;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,11 +12,14 @@ import projeto_prog_ii.matricula.RegrasMatricula;
 import projeto_prog_ii.model.Aluno;
 import projeto_prog_ii.model.Professor;
 import projeto_prog_ii.model.Turma;
+import projeto_prog_ii.service.AlunoService;
+import projeto_prog_ii.service.ProfessorService;
+import projeto_prog_ii.service.TurmaService;
 
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class SecretariaServiceImpl implements SecretariaService {
+public class SecretariaFacadeImpl implements SecretariaFacade {
 
     private final RegrasMatricula regrasMatricula;
     private final TurmaService turmaService;
