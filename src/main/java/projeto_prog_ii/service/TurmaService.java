@@ -23,6 +23,5 @@ public interface TurmaService {
 
     AlunoResponseDTO searchAlunoTurma(Long turmaId, Long alunoId);
 
-    /** Uso interno: contrato consumido pela SecretariaService. Devolve a entidade. */
     Turma buscarTurma(Long id);
 }
