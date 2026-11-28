@@ -6,8 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import projeto_prog_ii.dto.ProfessorRequestDTO;
 import projeto_prog_ii.dto.ProfessorResponseDTO;
-import projeto_prog_ii.mapper.ProfessorMapper;
-import projeto_prog_ii.model.Professor;
 import projeto_prog_ii.service.ProfessorService;
 
 import java.net.URI;
@@ -19,35 +17,32 @@ import java.util.List;
 public class ProfessorController {
 
     private final ProfessorService professorService;
-    private final ProfessorMapper professorMapper;
 
-    @GetMapping
-    public ResponseEntity<List<ProfessorResponseDTO>> getProfessor() {
-        return ResponseEntity.ok(
-                professorService.getProfessores().stream().map(professorMapper::toResponse).toList());
+    @PostMapping
+    public ResponseEntity<ProfessorResponseDTO> createProfessor(@Valid @RequestBody ProfessorRequestDTO request) {
+        ProfessorResponseDTO novo = professorService.createProfessor(request);
+        return ResponseEntity.created(URI.create("/professores/" + novo.id())).body(novo);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProfessorResponseDTO> getProfessor(@PathVariable Long id) {
-        return ResponseEntity.ok(professorMapper.toResponse(professorService.getProfessor(id)));
+        return ResponseEntity.ok(professorService.getProfessorResponse(id));
     }
 
-    @PostMapping
-    public ResponseEntity<ProfessorResponseDTO> createProfessor(@Valid @RequestBody ProfessorRequestDTO request) {
-        Professor novo = professorService.createProfessores(professorMapper.toEntity(request));
-        return ResponseEntity.created(URI.create("/professores/" + novo.getId()))
-                .body(professorMapper.toResponse(novo));
+    @GetMapping
+    public ResponseEntity<List<ProfessorResponseDTO>> getProfessores() {
+        return ResponseEntity.ok(professorService.getProfessores());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProfessorResponseDTO> updateProfessor(@PathVariable Long id, @Valid @RequestBody ProfessorRequestDTO request) {
-        Professor atualizado = professorService.updateProfessores(id, professorMapper.toEntity(request));
-        return ResponseEntity.ok(professorMapper.toResponse(atualizado));
+    public ResponseEntity<ProfessorResponseDTO> updateProfessor(@PathVariable Long id,
+                                                                @Valid @RequestBody ProfessorRequestDTO request) {
+        return ResponseEntity.ok(professorService.updateProfessor(id, request));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProfessor(@PathVariable Long id) {
-        professorService.delete(id);
+        professorService.deleteProfessor(id);
         return ResponseEntity.noContent().build();
     }
 }
