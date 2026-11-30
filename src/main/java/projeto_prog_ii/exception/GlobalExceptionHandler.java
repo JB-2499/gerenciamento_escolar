@@ -15,8 +15,8 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.List;
+import jakarta.validation.ConstraintViolationException;
 
 @Slf4j
 @RestControllerAdvice
@@ -32,6 +32,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ErrorResponse> handleIntegridade(DataIntegrityViolationException ex, HttpServletRequest req) {
         log.warn("Violação de integridade em {}: {}", req.getRequestURI(), ex.getMostSpecificCause().getMessage());
         return resposta(HttpStatus.CONFLICT, "A operação viola uma regra de integridade dos dados.", req.getRequestURI());
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException ex, HttpServletRequest req) {
+        List<ErrorResponse.CampoInvalido> campos = ex.getConstraintViolations().stream()
+            .map(v -> new ErrorResponse.CampoInvalido(v.getPropertyPath().toString(), v.getMessage()))
+            .toList();
+        return ResponseEntity.badRequest()
+            .body(corpo(HttpStatus.BAD_REQUEST, "Parâmetros inválidos.", req.getRequestURI(), campos));
     }
 
     @ExceptionHandler(Exception.class)
